@@ -136,7 +136,7 @@ All `send_*` commands accept `--safe-nonce <int>`. By default the current Safe n
 | `change_fallback_handler <address>` | Change the fallback handler. Safe >= 1.1.0. |
 | `change_guard <address>` | Change the transaction guard. Safe >= 1.3.0. |
 | `change_module_guard <address>` | Change the module guard. Safe >= 1.5.0. |
-| `approve_hash <safe_tx_hash> <sender>` | Approve a Safe transaction hash on-chain from a loaded owner. Blockchain mode only. |
+| `approve_hash <safe_tx_hash> <sender>` | Approve a Safe transaction hash on-chain from an owner loaded from a private key. Blockchain mode only. |
 
 A wrong guard or fallback handler can lock the Safe. Check the contract before you set it.
 
