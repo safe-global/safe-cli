@@ -100,8 +100,8 @@ Commands that send a transaction need the owners loaded first.
 | Command | Description |
 | --- | --- |
 | `load_cli_owners <private_key> [<private_key>...]` | Load owners from private keys. |
-| `load_cli_owners_from_words <word_1> ... <word_12>` | Load owners from a BIP39 seed phrase. It checks the first 100 accounts (`m/44'/60'/0'/0/i`) and loads only the Safe owners. A single word is read as the name of an environment variable that holds the seed phrase. |
-| `load_ledger_cli_owners` / `load_trezor_cli_owners` `[--derivation-path <path>] [--legacy-accounts]` | Load an owner from a Ledger or a Trezor. Needs the `ledger` or `trezor` extra. Without `--derivation-path`, it shows 5 accounts to pick from. |
+| `load_cli_owners_from_words <word_1> ... <word_n>` | Load owners from a BIP39 seed phrase. It checks the first 100 accounts (`m/44'/60'/0'/0/i`) and loads only the Safe owners. A single word is read as the name of an environment variable that holds the seed phrase. |
+| `load_ledger_cli_owners` / `load_trezor_cli_owners` `[--derivation-path <path>] [--legacy-accounts]` | Load an owner from a Ledger or a Trezor. Needs the `ledger` or `trezor` extra. Without `--derivation-path`, it shows 5 accounts to pick from, using `44'/60'/{i}'/0/0` for Ledger and `44'/60'/0'/0/{i}` for Trezor. `--legacy-accounts` uses `44'/60'/0'/{i}` for both. |
 | `unload_cli_owners <address> [<address>...]` | Unload owners. |
 | `show_cli_owners` | Show the loaded owners and the sender of the transactions. |
 
