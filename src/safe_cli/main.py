@@ -1,4 +1,3 @@
-#!/bin/env python3
 import json
 import os
 import sys
@@ -99,7 +98,7 @@ def send_ether(
         int, typer.Argument(help="Amount of ether in wei to send.", show_default=False)
     ],
     private_key: Annotated[
-        list[str],
+        list[str] | None,
         typer.Option(
             help="List of private keys of signers.",
             rich_help_panel="Optional Arguments",
@@ -108,7 +107,7 @@ def send_ether(
         ),
     ] = None,
     safe_nonce: Annotated[
-        int,
+        int | None,
         typer.Option(
             help="Force nonce for tx_sender",
             rich_help_panel="Optional Arguments",
@@ -144,7 +143,7 @@ def send_erc20(
         ),
     ],
     private_key: Annotated[
-        list[str],
+        list[str] | None,
         typer.Option(
             help="List of private keys of signers.",
             rich_help_panel="Optional Arguments",
@@ -153,7 +152,7 @@ def send_erc20(
         ),
     ] = None,
     safe_nonce: Annotated[
-        int,
+        int | None,
         typer.Option(
             help="Force nonce for tx_sender",
             rich_help_panel="Optional Arguments",
@@ -186,7 +185,7 @@ def send_erc721(
         int, typer.Argument(help="Erc721 token id.", show_default=False)
     ],
     private_key: Annotated[
-        list[str],
+        list[str] | None,
         typer.Option(
             help="List of private keys of signers.",
             rich_help_panel="Optional Arguments",
@@ -195,7 +194,7 @@ def send_erc721(
         ),
     ] = None,
     safe_nonce: Annotated[
-        int,
+        int | None,
         typer.Option(
             help="Force nonce for tx_sender",
             rich_help_panel="Optional Arguments",
@@ -226,7 +225,7 @@ def send_custom(
         ),
     ],
     private_key: Annotated[
-        list[str],
+        list[str] | None,
         typer.Option(
             help="List of private keys of signers.",
             rich_help_panel="Optional Arguments",
@@ -235,7 +234,7 @@ def send_custom(
         ),
     ] = None,
     safe_nonce: Annotated[
-        int,
+        int | None,
         typer.Option(
             help="Force nonce for tx_sender",
             rich_help_panel="Optional Arguments",
@@ -277,7 +276,7 @@ def tx_builder(
         ),
     ],
     private_key: Annotated[
-        list[str],
+        list[str] | None,
         typer.Option(
             help="List of private keys of signers.",
             rich_help_panel="Optional Arguments",
@@ -317,7 +316,7 @@ def tx_builder(
 
 @app.command()
 def version():
-    print(f"Safe Cli v{VERSION}")
+    print(f"Safe Cli v{VERSION}")  # noqa: T201
 
 
 @app.command(
@@ -338,10 +337,7 @@ def version():
     """,
     epilog="Commands available in unattended mode:\n\n\n\n"
     + "\n\n".join(
-        [
-            f"  {get_command_name(command)}"
-            for command in get_command(app).commands.keys()
-        ]
+        [f"  {get_command_name(command)}" for command in get_command(app).commands]
     )
     + "\n\n\n\nUse the --help option of each command to see the usage options.",
 )
@@ -392,12 +388,9 @@ def _is_safe_cli_default_command(arguments: list[str]) -> bool:
         return True
 
     # Only added if is not a valid command, and it is an address. safe-cli 0xaddress http://url
-    if arguments[1] not in [
-        get_command_name(key) for key in get_command(app).commands.keys()
-    ] and Web3.is_address(arguments[1]):
-        return True
-
-    return False
+    return arguments[1] not in [
+        get_command_name(key) for key in get_command(app).commands
+    ] and Web3.is_address(arguments[1])
 
 
 def main():

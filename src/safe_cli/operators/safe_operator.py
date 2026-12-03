@@ -121,19 +121,18 @@ def require_tx_service(f):
                 print_formatted_text(HTML(f"<b>Try Etherscan instead</b> {url}"))
         else:
             return f(self, *args, **kwargs)
+        return None
 
     return decorated
 
 
 def require_default_sender(f):
-    """
-    Throws SenderRequiredException if not default sender configured
-    """
+    """Raise SenderRequiredException if not default sender configured."""
 
     @wraps(f)
     def decorated(self, *args, **kwargs):
         if not self.default_sender and not self.hw_wallet_manager.sender:
-            raise SenderRequiredException()
+            raise SenderRequiredException
         else:
             return f(self, *args, **kwargs)
 
@@ -150,7 +149,7 @@ class SafeOperator:
     safe: Safe
     safe_contract: Contract
     safe_contract_1_1_0: Contract
-    accounts: set[LocalAccount] = set()
+    accounts: set[LocalAccount]
     default_sender: LocalAccount | None
     executed_transactions: list[str]
     _safe_cli_info: SafeCliInfo | None
@@ -203,15 +202,15 @@ class SafeOperator:
 
     @cached_property
     def last_default_fallback_handler_address(self) -> ChecksumAddress:
-        """
-        :return: Address for last version of default fallback handler contract
-        """
+        """Return the address for last version of default fallback handler contract."""
         return get_default_fallback_handler_address(self.ethereum_client)
 
     @cached_property
     def last_safe_contract_address(self) -> ChecksumAddress:
         """
-        :return: Last version of the Safe Contract. Use events version for every network but mainnet
+        Return the last version of the Safe Contract.
+
+        Use events version for every network but mainnet.
         """
         if self.network == EthereumNetwork.MAINNET:
             return get_safe_contract_address(self.ethereum_client)
@@ -223,6 +222,7 @@ class SafeOperator:
         # FIXME After web3.py fixes the middleware copy
         if self.network == EthereumNetwork.MAINNET:
             return self.ens.name(self.address)
+        return None
 
     @property
     def safe_cli_info(self) -> SafeCliInfo:
@@ -235,10 +235,7 @@ class SafeOperator:
         return self._safe_cli_info
 
     def is_version_updated(self) -> bool:
-        """
-        :return: True if Safe Master Copy is updated, False otherwise
-        """
-
+        """Return True if Safe Master Copy is updated, False otherwise."""
         last_safe_contract_address = self.last_safe_contract_address
         if self.safe_cli_info.master_copy == last_safe_contract_address:
             return True
@@ -323,19 +320,19 @@ class SafeOperator:
         template_derivation_path: str,
     ):
         if not self.hw_wallet_manager.is_supported_hw_wallet(hw_wallet_type):
-            return None
+            return
         if derivation_path is None:
             ledger_accounts = self.hw_wallet_manager.get_accounts(
                 hw_wallet_type, template_derivation_path
             )
             if len(ledger_accounts) == 0:
-                return None
+                return
 
             option = choose_option_from_list(
                 "Select the owner address", ledger_accounts
             )
             if option is None:
-                return None
+                return
             _, derivation_path = ledger_accounts[option]
         address = self.hw_wallet_manager.add_account(hw_wallet_type, derivation_path)
         balance = self.ethereum_client.get_balance(address)
@@ -358,7 +355,7 @@ class SafeOperator:
             print_formatted_text(HTML(f"HwDevice {address} wasn't added as sender"))
 
     def load_ledger_cli_owners(
-        self, derivation_path: str = None, legacy_account: bool = False
+        self, derivation_path: str | None = None, legacy_account: bool = False
     ):
         if legacy_account:
             self.load_hw_wallet(HwWalletType.LEDGER, derivation_path, "44'/60'/0'/{i}")
@@ -368,7 +365,7 @@ class SafeOperator:
             )
 
     def load_trezor_cli_owners(
-        self, derivation_path: str = None, legacy_account: bool = False
+        self, derivation_path: str | None = None, legacy_account: bool = False
     ):
         if legacy_account:
             self.load_hw_wallet(HwWalletType.TREZOR, derivation_path, "44'/60'/0'/{i}")
@@ -545,7 +542,7 @@ class SafeOperator:
         if owner_to_remove not in self.safe_cli_info.owners:
             raise NonExistingOwnerException(owner_to_remove)
         elif len(self.safe_cli_info.owners) == threshold:
-            raise ThresholdLimitException()
+            raise ThresholdLimitException
         else:
             index_owner = self.safe_cli_info.owners.index(owner_to_remove)
             prev_owner = (
@@ -703,11 +700,10 @@ class SafeOperator:
 
     def update_version(self) -> bool | None:
         """
-        Update Safe Master Copy and Fallback handler to the last version
+        Update Safe Master Copy and Fallback handler to the last version.
 
         :return:
         """
-
         safe_version = self.safe.retrieve_version()
         if semantic_version.parse(safe_version) >= semantic_version.parse("1.3.0"):
             raise SafeVersionNotSupportedException(
@@ -762,13 +758,14 @@ class SafeOperator:
         self, migration_contract_address: ChecksumAddress
     ) -> bool | None:
         """
-        Update not L2 Safe to L2, so official UI supports it. Useful when replaying Safes deployed in
-        non L2 networks (like mainnet) in L2 networks.
+        Update not L2 Safe to L2, so official UI supports it.
+
+        Useful when replaying Safes deployed in non L2 networks (like mainnet) in L2
+        networks.
         Only v1.1.1, v1.3.0 and v1.4.1 versions are supported. Also, Safe nonce must be 0.
 
         :return:
         """
-
         if not self.ethereum_client.is_contract(migration_contract_address):
             raise InvalidMigrationContractException(
                 f"Non L2 to L2 migration contract {migration_contract_address} is not deployed"
@@ -1087,12 +1084,13 @@ class SafeOperator:
         self, safe_nonce: int, safe_txs: Sequence[SafeTx]
     ) -> SafeTx | None:
         """
-        Submit signatures to the tx service. It's recommended to be on Safe v1.3.0 to prevent issues
-        with `safeTxGas` and gas estimation.
+        Batch the transactions into one MultiSend transaction.
+
+        It's recommended to be on Safe v1.3.0 to prevent issues with `safeTxGas` and
+        gas estimation.
 
         :return:
         """
-
         try:
             multisend = MultiSend(ethereum_client=self.ethereum_client)
         except ValueError:
@@ -1232,9 +1230,7 @@ class SafeOperator:
         return self._require_tx_service_mode()
 
     def get_permitted_signers(self) -> set[ChecksumAddress]:
-        """
-        :return: Accounts that can sign a transaction
-        """
+        """Return the accounts that can sign a transaction."""
         return set(self.safe_cli_info.owners)
 
     def drain(self, to: str):
@@ -1276,13 +1272,12 @@ class SafeOperator:
 
         if safe_txs:
             multisend_tx = self.batch_safe_txs(self.safe.retrieve_nonce(), safe_txs)
-            if multisend_tx is not None:
-                if self.execute_safe_transaction(multisend_tx):
-                    print_formatted_text(
-                        HTML(
-                            "<ansigreen>Transaction to drain account correctly executed</ansigreen>"
-                        )
+            if multisend_tx is not None and self.execute_safe_transaction(multisend_tx):
+                print_formatted_text(
+                    HTML(
+                        "<ansigreen>Transaction to drain account correctly executed</ansigreen>"
                     )
+                )
         else:
             print_formatted_text(
                 HTML("<ansigreen>Safe account is currently empty</ansigreen>")

@@ -1,5 +1,6 @@
 """
-Get the correct addresses for the contracts by testing the deployment addresses using the RPC
+Get the correct addresses for the contracts by testing the deployment addresses using the RPC.
+
 Currently using Safe v1.4.1 when available, and 1.3.0 as fallback as they are compatible
 https://github.com/gnosis/safe-deployments/tree/main/src/assets/v1.4.1
 https://github.com/gnosis/safe-deployments/tree/main/src/assets/v1.3.0
@@ -15,11 +16,12 @@ def _get_valid_contract(
     ethereum_client: EthereumClient, addresses: Sequence[ChecksumAddress]
 ) -> ChecksumAddress:
     """
+    Get the first address of the list with a contract deployed.
+
     :param ethereum_client:
     :param addresses:
     :return: First valid contract from the list of addresses provided found in blockchain
     """
-
     for address in addresses:
         if ethereum_client.is_contract(address):
             return address

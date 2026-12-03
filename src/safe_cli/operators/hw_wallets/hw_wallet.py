@@ -21,26 +21,22 @@ class HwWallet(ABC):
 
     @abstractmethod
     def get_address(self):
-        """
-
-        :return:
-        """
+        """Return the public address for the derivation path."""
 
     def _is_valid_derivation_path(self, derivation_path: str):
-        """
-        Detect if a string is a valid derivation path
-        """
+        """Detect if a string is a valid derivation path."""
         if not (
             re.match(BIP32_ETH_PATTERN, derivation_path) is not None
             or re.match(BIP32_LEGACY_LEDGER_PATTERN, derivation_path) is not None
         ):
-            raise InvalidDerivationPath()
+            raise InvalidDerivationPath
 
         return True
 
     @abstractmethod
     def sign_typed_hash(self, domain_hash: bytes, message_hash: bytes) -> bytes:
         """
+        Sign an EIP712 typed data hash.
 
         :param domain_hash:
         :param message_hash:
@@ -52,6 +48,7 @@ class HwWallet(ABC):
         self, tx_parameters: TxParams, chain_id: int
     ) -> bytes:
         """
+        Sign a transaction.
 
         :param chain_id:
         :param tx_parameters:
@@ -61,7 +58,7 @@ class HwWallet(ABC):
     @abstractmethod
     def sign_message(self, message: bytes) -> bytes:
         """
-        Call sign message of hw wallet
+        Call sign message of hw wallet.
 
         :param message:
         :return: bytes signature

@@ -82,7 +82,7 @@ class Testledger_wallet(SafeTestCaseMixin, unittest.TestCase):
         )
 
         self.assertEqual(len(hw_wallet_manager.wallets), 1)
-        ledger_wallet = list(hw_wallet_manager.wallets)[0]
+        ledger_wallet = next(iter(hw_wallet_manager.wallets))
         self.assertEqual(ledger_wallet.address, account_address)
         self.assertEqual(ledger_wallet.derivation_path, derivation_path)
         # Shouldn't duplicate accounts

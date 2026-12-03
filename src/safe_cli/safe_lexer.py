@@ -1,4 +1,5 @@
 import re
+from typing import ClassVar
 
 from pygments.lexers.shell import BashLexer
 from pygments.token import Keyword, Name, Text, Token
@@ -6,10 +7,10 @@ from pygments.token import Keyword, Name, Text, Token
 
 class SafeLexer(BashLexer):
     name = "SafeLexer"
-    aliases = ["safe_lexer"]
+    aliases: ClassVar[list[str]] = ["safe_lexer"]
 
     ADDRESS = r"^0x[a-fA-F0-9]{40}$|^0x[a-fA-F0-9]{64}$"
-    EXTRA_KEYWORDS = {
+    EXTRA_KEYWORDS: ClassVar[set[str]] = {
         "refresh",
         "get_nonce",
         "get_owners",

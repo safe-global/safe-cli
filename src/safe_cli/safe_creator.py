@@ -1,4 +1,3 @@
-#!/bin/env python3
 import argparse
 import secrets
 import sys
@@ -253,3 +252,4 @@ def main(*args, **kwargs) -> EthereumTxSent | None:
                 )
                 print_formatted_text(f"Tx parameters={ethereum_tx_sent.tx}")
                 return ethereum_tx_sent
+    return None

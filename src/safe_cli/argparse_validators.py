@@ -9,7 +9,7 @@ from web3 import Web3
 
 def check_positive_integer(number: str) -> int:
     """
-    Positive integer validator for Argparse
+    Positive integer validator for Argparse.
 
     :param number:
     :return: Positive integer
@@ -24,7 +24,7 @@ def check_positive_integer(number: str) -> int:
 
 def check_ethereum_address(address: str) -> ChecksumAddress:
     """
-    Ethereum address validator for Argparse
+    Ethereum address validator for Argparse.
 
     :param address:
     :return: Checksummed ethereum address
@@ -38,7 +38,7 @@ def check_ethereum_address(address: str) -> ChecksumAddress:
 
 def check_private_key(private_key: str) -> str:
     """
-    Ethereum private key validator for ArgParse
+    Ethereum private key validator for ArgParse.
 
     :param private_key: Ethereum Private key
     :return: Ethereum Private key
@@ -54,7 +54,7 @@ def check_private_key(private_key: str) -> str:
 
 def check_hex_str(hex_str: str) -> HexBytes:
     """
-    Hexadecimal string validator for Argparse
+    Hexadecimal string validator for Argparse.
 
     :param hex_str:
     :return: HexBytes from the provided hex string
@@ -69,7 +69,7 @@ def check_hex_str(hex_str: str) -> HexBytes:
 
 def check_keccak256_hash(hex_str: str) -> HexBytes:
     """
-    Hexadecimal keccak256 validator for Argparse
+    Hexadecimal keccak256 validator for Argparse.
 
     :param hex_str:
     :return: HexBytes from the provided hex string

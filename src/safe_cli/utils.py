@@ -14,6 +14,7 @@ def get_erc_20_list(
     block_step: int = 500000,
 ) -> list:
     """
+    Get the ERC20 tokens transferred to or from a Safe.
 
     :param ethereum_client:
     :param safe_address:
@@ -52,7 +53,7 @@ def yes_or_no_question(question: str, default_no: bool = True) -> bool:
     if reply[0] == "n":
         return False
     else:
-        return False if default_no else True
+        return not default_no
 
 
 def choose_option_from_list(
@@ -71,7 +72,7 @@ def choose_option_from_list(
         print_formatted_text(HTML("<ansired> Option must be an integer </ansired>"))
         return None
 
-    if option not in range(0, number_options):
+    if option not in range(number_options):
         print_formatted_text(
             HTML(
                 f"<ansired> {option} is not between [0-{number_options - 1}] </ansired>"
@@ -85,6 +86,7 @@ def choose_option_from_list(
 def get_safe_from_owner(owner: ChecksumAddress, node_url: str) -> ChecksumAddress:
     """
     Show a list of Safe to chose between them and return the selected one.
+
     :param owner:
     :param node_url:
     :return: Safe address of a selected Safe

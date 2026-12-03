@@ -195,11 +195,10 @@ class SafeTxServiceOperator(SafeOperator):
 
     def submit_signatures(self, safe_tx_hash: bytes) -> bool:
         """
-        Submit signatures to the tx service
+        Submit signatures to the tx service.
 
         :return:
         """
-
         safe_tx, tx_hash = self.safe_tx_service.get_safe_transaction(safe_tx_hash)
         safe_tx.signatures = b""  # Don't post again existing signatures
         if tx_hash:
@@ -229,12 +228,13 @@ class SafeTxServiceOperator(SafeOperator):
 
     def batch_txs(self, safe_nonce: int, safe_tx_hashes: Sequence[bytes]) -> bool:
         """
-        Submit signatures to the tx service. It's recommended to be on Safe v1.3.0 to prevent issues
-        with `safeTxGas` and gas estimation.
+        Batch the transactions into one MultiSend transaction.
+
+        It's recommended to be on Safe v1.3.0 to prevent issues with `safeTxGas` and
+        gas estimation.
 
         :return:
         """
-
         try:
             multisend = MultiSend(ethereum_client=self.ethereum_client)
         except ValueError:
@@ -292,7 +292,7 @@ class SafeTxServiceOperator(SafeOperator):
 
     def execute_tx(self, safe_tx_hash: Sequence[bytes]) -> bool:
         """
-        Submit transaction on the tx-service to blockchain
+        Submit transaction on the tx-service to blockchain.
 
         :return:
         """
@@ -406,9 +406,7 @@ class SafeTxServiceOperator(SafeOperator):
         return True
 
     def get_permitted_signers(self) -> set[ChecksumAddress]:
-        """
-        :return: Owners and delegates, as they also can sign a transaction for the tx service
-        """
+        """Return the owners and delegates, as they also can sign a transaction for the tx service."""
         owners = super().get_permitted_signers()
         owners.update(
             [

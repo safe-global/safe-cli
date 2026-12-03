@@ -31,6 +31,6 @@ def raise_ledger_exception_as_hw_wallet_exception(function):
                 raise HardwareWalletException(
                     "Ledger error writing, restart safe-cli"
                 ) from e
-            raise e
+            raise
 
     return wrapper
