@@ -155,7 +155,7 @@ def is_boolean_field_type(field_type: str) -> bool:
 
 
 def is_int_field_type(field_type: str) -> bool:
-    return field_type.startswith("uint") or field_type.startswith("int")
+    return field_type.startswith(("uint", "int"))
 
 
 def is_tuple_field_type(field_type: str) -> bool:

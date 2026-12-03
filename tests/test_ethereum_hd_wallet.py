@@ -30,8 +30,10 @@ class TestEthereumHdWallet(unittest.TestCase):
             ),
             (
                 "0x38DF5615C090Ca80930986295B9bbFCc36a0Ae7B",
-                b"h\xdb-\xc1\xbf\xc3\xf0\x02\xb3\x18\xd7\x81BE~"
-                b"\xb6\x1d\xa9\x88@\xfd\x80\x82~\xcf\x1c\x08\x17\x96\x1f\xf0\xed",
+                (
+                    b"h\xdb-\xc1\xbf\xc3\xf0\x02\xb3\x18\xd7\x81BE~"
+                    b"\xb6\x1d\xa9\x88@\xfd\x80\x82~\xcf\x1c\x08\x17\x96\x1f\xf0\xed"
+                ),
             ),
         ]
 

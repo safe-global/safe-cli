@@ -10,9 +10,7 @@ from web3 import Web3
 
 
 def check_ethereum_address(address: str) -> ChecksumAddress:
-    """
-    Ethereum address validator
-    """
+    """Ethereum address validator."""
     if not Web3.is_checksum_address(address):
         raise typer.BadParameter("Invalid ethereum address")
     return ChecksumAddress(address)
@@ -22,16 +20,12 @@ class ChecksumAddressParser(click.ParamType):
     name = "ChecksumAddress"
 
     def convert(self, value, param, ctx):
-        """
-        ChecksumAddress parser from str
-        """
+        """ChecksumAddress parser from str."""
         return ChecksumAddress(value)
 
 
 def check_private_keys(private_keys: list[str]) -> list[str]:
-    """
-    Private Keys validator
-    """
+    """Private Keys validator."""
     if private_keys is None:
         raise typer.BadParameter("At least one private key is required")
     for private_key in private_keys:
@@ -45,9 +39,7 @@ def check_private_keys(private_keys: list[str]) -> list[str]:
 
 
 def check_hex_str(hex_str: str) -> HexBytes:
-    """
-    HexBytes string validator
-    """
+    """HexBytes string validator."""
     try:
         return HexBytes(hex_str)
     except ValueError:
@@ -60,7 +52,5 @@ class HexBytesParser(click.ParamType):
     name = "HexBytes"
 
     def convert(self, value, param, ctx):
-        """
-        HexBytes string parser from str
-        """
+        """HexBytes string parser from str."""
         return HexBytes(value)

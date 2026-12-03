@@ -161,7 +161,8 @@ class PromptParser:
 
 def build_prompt_parser(safe_operator: SafeOperator) -> argparse.ArgumentParser:
     """
-    Returns an ArgParse capable of decoding and executing the Safe commands
+    Return an ArgParse capable of decoding and executing the Safe commands.
+
     :param safe_operator:
     :return:
     """
@@ -354,7 +355,7 @@ def build_prompt_parser(safe_operator: SafeOperator) -> argparse.ArgumentParser:
         )
 
     def terminate_cli(args):
-        raise SafeCliTerminationException()
+        raise SafeCliTerminationException
 
     # Cli owners
     parser_show_cli_owners = subparsers.add_parser("show_cli_owners")

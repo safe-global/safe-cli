@@ -20,24 +20,19 @@ class LedgerWallet(HwWallet):
 
     @raise_ledger_exception_as_hw_wallet_exception
     def connect(self) -> bool:
-        """
-        Connect with ledger
-        :return: True if connection was successful or False in other case
-        """
+        """Connect with ledger."""
         self.dongle = init_dongle(self.dongle)
 
     @raise_ledger_exception_as_hw_wallet_exception
     def get_address(self) -> ChecksumAddress:
-        """
-
-        :return: public address for provided derivation_path
-        """
+        """Return the public address for the provided derivation_path."""
         account = get_account_by_path(self.derivation_path)
         return account.address
 
     @raise_ledger_exception_as_hw_wallet_exception
     def sign_typed_hash(self, domain_hash: bytes, message_hash: bytes) -> bytes:
         """
+        Sign an EIP712 typed data hash.
 
         :param domain_hash:
         :param message_hash:
@@ -54,6 +49,7 @@ class LedgerWallet(HwWallet):
         self, tx_parameters: TxParams, chain_id: int
     ) -> bytes:
         """
+        Sign a transaction.
 
         :param chain_id:
         :param tx_parameters:
@@ -76,7 +72,7 @@ class LedgerWallet(HwWallet):
     @raise_ledger_exception_as_hw_wallet_exception
     def sign_message(self, message: bytes) -> bytes:
         """
-        Call sign message of Ledger wallet
+        Call sign message of Ledger wallet.
 
         :param message:
         :return: bytes signature

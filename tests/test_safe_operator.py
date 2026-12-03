@@ -200,7 +200,8 @@ class TestSafeOperator(SafeCliTestCaseMixin, unittest.TestCase):
 
         self.assertTrue(safe_operator.safe.retrieve_is_message_signed(message_hash))
         eip712_path = "tests/mocks/mock_eip712.json"
-        message = json.load(open(eip712_path))
+        with open(eip712_path) as eip712_file:
+            message = json.load(eip712_file)
         message_hash = safe_operator.safe.get_message_hash(
             b"".join(eip712_encode(message))
         )

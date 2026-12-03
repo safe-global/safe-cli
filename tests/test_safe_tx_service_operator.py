@@ -34,7 +34,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
         safe_tx_hash = Web3.keccak(text="random-test")
         with self.assertRaises(NotImplementedError):
             safe_operator.approve_hash(
-                safe_tx_hash, list(safe_operator.accounts)[0].address
+                safe_tx_hash, next(iter(safe_operator.accounts)).address
             )
 
     @mock.patch.object(TransactionServiceApi, "get_delegates")
@@ -79,7 +79,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
         )
         delegate_address = Account.create().address
         label = "Test"
-        signer = list(safe_operator.accounts)[0]
+        signer = next(iter(safe_operator.accounts))
 
         expected_hash = safe_operator.safe_tx_service.create_delegate_message_hash(
             delegate_address
@@ -103,7 +103,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
             number_owners=1, mode=SafeOperatorMode.TX_SERVICE
         )
         delegate_address = Account.create().address
-        signer = list(safe_operator.accounts)[0]
+        signer = next(iter(safe_operator.accounts))
 
         expected_hash = safe_operator.safe_tx_service.create_delegate_message_hash(
             delegate_address
@@ -135,7 +135,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
             number_owners=1, mode=SafeOperatorMode.TX_SERVICE
         )
         safe_operator.address = "0x23793e7Ce4f2Fd31C993893f658181fD39fB5dEb"
-        signer = list(safe_operator.accounts)[0]
+        signer = next(iter(safe_operator.accounts))
         safe_tx_mock = MagicMock()
         get_transaction_mock.return_value = (safe_tx_mock, None)
         safe_tx_hash = HexBytes(
@@ -178,7 +178,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
         # No suitable signers
         self.assertFalse(safe_operator.submit_signatures(safe_tx_hash))
         get_permitted_signers_mock.return_value = {
-            list(safe_operator.accounts)[0].address
+            next(iter(safe_operator.accounts)).address
         }
         # Now signatures must be submitted
         self.assertTrue(safe_operator.submit_signatures(safe_tx_hash))
@@ -201,7 +201,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
                 LedgerAccount("44'/60'/0'/0", Account.create().address)
             )
             get_permitted_signers_mock.return_value = {
-                list(safe_operator.hw_wallet_manager.wallets)[0].address
+                next(iter(safe_operator.hw_wallet_manager.wallets)).address
             }
             self.assertTrue(safe_operator.submit_signatures(safe_tx_hash))
 
@@ -589,7 +589,7 @@ class TestSafeTxServiceOperator(SafeCliTestCaseMixin, unittest.TestCase):
         expected_signature = HexBytes(
             "0x82484cd1f17430915f940d7c589e1687253de7f4062748b6807d29c67af52e3957b90427a9202ba4bc2104a129183387d994be2e4a8623a1f1ba2bad75d3546d1b"
         )
-        sender = list(safe_operator.accounts)[0]
+        sender = next(iter(safe_operator.accounts))
         self.assertTrue(
             safe_operator.confirm_message(safe_message_hash, sender.address)
         )

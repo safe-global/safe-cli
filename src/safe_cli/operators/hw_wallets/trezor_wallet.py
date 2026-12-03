@@ -25,6 +25,7 @@ from .trezor_exceptions import raise_trezor_exception_as_hw_wallet_exception
 def get_trezor_client() -> TrezorClient:
     """
     Return default trezor configuration that store passphrase on host.
+
     This method is cached to share the same configuration between trezor calls while the class is not instantiated.
     :return:
     """
@@ -41,14 +42,13 @@ class TrezorWallet(HwWallet):
 
     @raise_trezor_exception_as_hw_wallet_exception
     def get_address(self) -> ChecksumAddress:
-        """
-        :return: public address for derivation_path
-        """
+        """Return the public address for derivation_path."""
         return get_address(client=self.client, n=self.address_n)
 
     @raise_trezor_exception_as_hw_wallet_exception
     def sign_typed_hash(self, domain_hash: bytes, message_hash: bytes) -> bytes:
         """
+        Sign an EIP712 typed data hash.
 
         :param domain_hash:
         :param message_hash:
@@ -67,6 +67,7 @@ class TrezorWallet(HwWallet):
         self, tx_parameters: TxParams, chain_id: int
     ) -> bytes:
         """
+        Sign a transaction.
 
         :param chain_id:
         :param tx_parameters:
@@ -139,7 +140,7 @@ class TrezorWallet(HwWallet):
     @raise_trezor_exception_as_hw_wallet_exception
     def sign_message(self, message: bytes) -> bytes:
         """
-        Call sign message of Trezor wallet
+        Call sign message of Trezor wallet.
 
         :param message:
         :return: bytes signature

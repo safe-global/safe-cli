@@ -4,9 +4,9 @@ from .safe_operator import SafeOperator
 from .safe_tx_service_operator import SafeTxServiceOperator
 
 __all__ = [
+    "SafeCliTerminationException",
     "SafeOperator",
     "SafeOperatorMode",
     "SafeServiceNotAvailable",
     "SafeTxServiceOperator",
-    "SafeCliTerminationException",
 ]

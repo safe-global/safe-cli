@@ -10,6 +10,8 @@ def get_account_from_words(
     words: str, index: int = 0, hd_path: str = ETHEREUM_DEFAULT_PATH
 ) -> LocalAccount:
     """
+    Get the Ethereum account for the mnemonic words.
+
     :param words: Mnemonic words(BIP39) for a Hierarchical Deterministic Wallet(BIP32)
     :param index: Index of account
     :param hd_path: BIP44 Path. By default Ethereum with 0 index is used
@@ -28,6 +30,8 @@ def get_address_from_words(
     words: str, index: int = 0, hd_path: str = ETHEREUM_DEFAULT_PATH
 ) -> ChecksumAddress:
     """
+    Get the Ethereum address for the mnemonic words.
+
     :param words: Mnemonic words(BIP39) for a Hierarchical Deterministic Wallet(BIP32)
     :param index: Index of account
     :param hd_path: BIP44 Path. By default Ethereum with 0 index is used

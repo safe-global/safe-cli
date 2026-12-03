@@ -34,14 +34,14 @@ class HwWalletManager:
         self.supported_hw_wallet_types: dict[str, HwWallet] = {}
         self.sender: HwWallet | None = None
         try:
-            from .ledger_wallet import LedgerWallet
+            from .ledger_wallet import LedgerWallet  # noqa: PLC0415
 
             self.supported_hw_wallet_types[HwWalletType.LEDGER] = LedgerWallet
         except ImportError:
             pass
 
         try:
-            from .trezor_wallet import TrezorWallet
+            from .trezor_wallet import TrezorWallet  # noqa: PLC0415
 
             self.supported_hw_wallet_types[HwWalletType.TREZOR] = TrezorWallet
         except ImportError:
@@ -51,8 +51,7 @@ class HwWalletManager:
         return hw_wallet_type in self.supported_hw_wallet_types
 
     def get_hw_wallet(self, hw_wallet_type: HwWalletType) -> HwWallet | None:
-        if hw_wallet_type in self.supported_hw_wallet_types:
-            return self.supported_hw_wallet_types[hw_wallet_type]
+        return self.supported_hw_wallet_types.get(hw_wallet_type)
 
     def get_accounts(
         self,
@@ -61,6 +60,7 @@ class HwWalletManager:
         number_accounts: int | None = 5,
     ) -> list[tuple[ChecksumAddress, str]]:
         """
+        Get the accounts of a hardware wallet.
 
         :param hw_wallet: Trezor or Ledger
         :param template_derivation_path: formatted string to indicate which path iterate
@@ -78,12 +78,11 @@ class HwWalletManager:
         self, hw_wallet_type: HwWalletType, derivation_path: str
     ) -> ChecksumAddress:
         """
-        Add an account to ledger manager set and return the added address
+        Add an account to ledger manager set and return the added address.
 
         :param derivation_path:
         :return:
         """
-
         hw_wallet = self.get_hw_wallet(hw_wallet_type)
 
         wallet = hw_wallet(derivation_path)
@@ -93,6 +92,7 @@ class HwWalletManager:
     def set_sender(self, hw_wallet_type: HwWalletType, derivation_path: str):
         """
         Set a hardware wallet as a sender to enable execute transaction from it.
+
         :param hw_wallet_type:
         :param derivation_path:
         :return:
@@ -102,10 +102,10 @@ class HwWalletManager:
 
     def delete_accounts(self, addresses: list[ChecksumAddress]) -> set:
         """
-        Remove ledger accounts from address
+        Remove ledger accounts from address.
 
-        :param accounts:
-        :return: list with the delete accounts
+        :param addresses:
+        :return: set with the deleted accounts
         """
         accounts_to_remove = set()
         for address in addresses:
@@ -121,7 +121,7 @@ class HwWalletManager:
         self, eip712_message: dict, wallets: list[HwWallet]
     ) -> list[SafeSignature]:
         """
-        Sign an EIP712 message
+        Sign an EIP712 message.
 
         :param eip712_message:
         :param wallets:
@@ -149,7 +149,7 @@ class HwWalletManager:
 
     def sign_safe_tx(self, safe_tx: SafeTx, wallets: list[HwWallet]) -> SafeTx:
         """
-        Sign a safe transaction with the provided hardware wallets
+        Sign a safe transaction with the provided hardware wallets.
 
         :param safe_tx:
         :param wallets:
@@ -174,7 +174,7 @@ class HwWalletManager:
         eip1559_speed: TxSpeed | None = None,
     ) -> tuple[HexBytes, TxParams]:
         """
-        Send multisig tx to the Safe
+        Send multisig tx to the Safe.
 
         :param safe_tx: Safe transaction to sign
         :param tx_gas: Gas for the external tx. If not, `(safe_tx_gas + base_gas) * 2` will be used
@@ -183,7 +183,6 @@ class HwWalletManager:
         :param eip1559_speed: If provided, use EIP1559 transaction
         :return: Tuple(tx_hash, tx)
         """
-
         if eip1559_speed and safe_tx.ethereum_client.is_eip1559_supported():
             tx_parameters = safe_tx.ethereum_client.set_eip1559_fees(
                 {
@@ -225,7 +224,7 @@ class HwWalletManager:
         self, message: bytes, wallets: list[HwWallet]
     ) -> list[SafeSignature]:
         """
-        Sign a message for all the provided wallets
+        Sign a message for all the provided wallets.
 
         :param message:
         :param wallets:

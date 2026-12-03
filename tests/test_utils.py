@@ -44,7 +44,7 @@ class TestUtils(unittest.TestCase):
     def test_choose_option_from_list(self, input_mock: MagicMock):
         pytest_current_test = os.environ.pop("PYTEST_CURRENT_TEST")
         address = Account.create().address
-        options = [address for i in range(0, 5)]
+        options = [address for i in range(5)]
         input_mock.return_value = ""
         self.assertEqual(choose_option_from_list("", options), 0)
         input_mock.return_value = ""

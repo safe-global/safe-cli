@@ -99,13 +99,9 @@ exclude_lines = [
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-exclude = [
-    ".tox", ".git", "*/static/CACHE/*",
-    "docs", "node_modules", ".venv"
-]
 
 [tool.ruff.lint]
-select = [
+extend-select = [
     "E",  # pycodestyle errors
     "W",  # pycodestyle warnings
     "F",  # pyflakes
@@ -113,14 +109,34 @@ select = [
     "B",  # flake8-bugbear
     "C4",  # flake8-comprehensions
     "UP",  # pyupgrade
+    "RET503",  # implicit None return
+    "PLW2901",  # loop variable overwritten
+    "PLC0415",  # import outside top level
+    "T20",  # print
+    "S113",  # requests without timeout
+    "D",  # pydocstyle
+    "G",  # logging format
+    "RSE",  # raise without parentheses
+    "PGH004",  # noqa without a rule code
 ]
-ignore = ["E501", "B008"]
+ignore = [
+    "E501",  # ruff format sets the line length
+    "D1",  # docstrings are optional
+    "W191",  # ruff format indents with spaces
+    "D206",  # ruff format indents docstrings with spaces
+    "D300",  # ruff format writes docstrings with triple double quotes
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/safe_cli/operators/safe_tx_service_operator.py" = ["T20"]  # prints tx-service data as tables
 
 [tool.ruff.lint.isort]
 known-first-party = ["safe_cli"]
 known-third-party = ["py_eth_sig_utils", "safe", "fastapi", "pydantic"]
 combine-as-imports = true
-force-wrap-aliases = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
 
 [tool.mypy]
 python_version = "3.13"

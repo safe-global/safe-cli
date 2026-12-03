@@ -47,6 +47,8 @@ def print_node_error(node_error: Exception) -> None:
 class SafeCli:
     def __init__(self, safe_address: ChecksumAddress, node_url: str, history: bool):
         """
+        Create the Safe CLI for a Safe.
+
         :param safe_address: Safe address
         :param node_url: Ethereum RPC url
         :param history: If `True` keep command history, otherwise history is not kept after closing the CLI
@@ -94,7 +96,8 @@ class SafeCli:
 
     def parse_operator_mode(self, command: str) -> SafeOperator | None:
         """
-        Parse operator mode to switch between blockchain (default) and tx-service
+        Parse operator mode to switch between blockchain (default) and tx-service.
+
         :param command:
         :return: SafeOperator if detected
         """
