@@ -3184,7 +3184,7 @@ wheels = [
 
 [[package]]
 name = "safe-eth-py"
-version = "8.0.0"
+version = "8.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
@@ -3193,9 +3193,9 @@ dependencies = [
     { name = "safe-eth-native" },
     { name = "web3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3c/b0/a1299188d2c4df5687c4b86a375fad7d758835faecd5cca1d4911c2dcda9/safe_eth_py-8.0.0.tar.gz", hash = "sha256:5a64a943be3e243d0b965005da78e36c87f7e22a73eb693cfe57c7261242e788", size = 913859, upload-time = "2026-11-26T11:26:44.502Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/ac/402c2e5946d026a8d9e7a2a05e263c6573fc60a89cbd525a942c59ae0083/safe_eth_py-8.2.0.tar.gz", hash = "sha256:8478b7daaa52a1d8811981d0cb010aac93eb02bd2ebabd7f89f6e3096b0f34ed", size = 920929, upload-time = "2026-12-04T09:35:03.34Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/5e/788fb0c1c75166ec0baa47fa3f0181ffe7d744939bec8894bbc5fa548016/safe_eth_py-8.0.0-py3-none-any.whl", hash = "sha256:2429bf027ea0c54ebc91bd66c1ac80fad936951d803ffaf17f3ef54f14a0d366", size = 1039285, upload-time = "2026-11-26T11:26:42.951Z" },
+    { url = "https://files.pythonhosted.org/packages/61/ac/6748c1224103aab09d5b48e47a67a1f969dd12a9e909d83401f892c1bd04/safe_eth_py-8.2.0-py3-none-any.whl", hash = "sha256:ef00aadf50bcb72206ebbfccaea7a562201149c4a8ed6dcfe1df66ed148201ee", size = 1047638, upload-time = "2026-12-04T09:35:01.895Z" },
 ]
 
 [[package]]
