@@ -28,7 +28,7 @@ dependencies = [
     "requests>=2",
     "safe-eth-py>=8.0.0",
     "tabulate>=0.8",
-    "typer>=0.14.0",
+    "typer>=0.29",
 ]
 
 [dependency-groups]

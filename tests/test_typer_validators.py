@@ -7,8 +7,6 @@ from hexbytes import HexBytes
 from safe_eth.util.util import to_0x_hex_str
 
 from safe_cli.typer_validators import (
-    ChecksumAddressParser,
-    HexBytesParser,
     check_ethereum_address,
     check_hex_str,
     check_private_keys,
@@ -40,16 +38,6 @@ class TestTyperValidators(unittest.TestCase):
 
         with self.assertRaises(typer.BadParameter):
             check_hex_str("0x12x")
-
-    def test_parse_checksum_address(self):
-        address = "0x4127839cdf4F73d9fC9a2C2861d8d1799e9DF40C"
-        self.assertEqual(
-            ChecksumAddressParser().convert(address, None, None),
-            ChecksumAddress(address),
-        )
-
-    def test_parse_hex_str(self):
-        self.assertEqual(HexBytesParser().convert("0x12", None, None), HexBytes("0x12"))
 
 
 if __name__ == "__main__":

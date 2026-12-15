@@ -13,15 +13,13 @@ from typer.main import get_command, get_command_name
 from web3 import Web3
 
 from . import VERSION
-from .argparse_validators import check_hex_str
 from .operators import SafeOperator
 from .safe_cli import SafeCli
 from .tx_builder.exceptions import SoliditySyntaxError, TxBuilderEncodingError
 from .tx_builder.tx_builder_file_decoder import convert_to_proposed_transactions
 from .typer_validators import (
-    ChecksumAddressParser,
-    HexBytesParser,
     check_ethereum_address,
+    check_hex_str,
     check_private_keys,
 )
 from .utils import get_safe_from_owner
@@ -58,7 +56,6 @@ safe_address_option = Annotated[
     typer.Argument(
         help="The address of the Safe.",
         callback=check_ethereum_address,
-        click_type=ChecksumAddressParser(),
         show_default=False,
     ),
 ]
@@ -70,7 +67,6 @@ to_option = Annotated[
     typer.Argument(
         help="The address of destination.",
         callback=check_ethereum_address,
-        click_type=ChecksumAddressParser(),
         show_default=False,
     ),
 ]
@@ -132,7 +128,6 @@ def send_erc20(
         typer.Argument(
             help="Erc20 token address.",
             callback=check_ethereum_address,
-            click_type=ChecksumAddressParser(),
             show_default=False,
         ),
     ],
@@ -177,7 +172,6 @@ def send_erc721(
         typer.Argument(
             help="Erc721 token address.",
             callback=check_ethereum_address,
-            click_type=ChecksumAddressParser(),
             show_default=False,
         ),
     ],
@@ -219,8 +213,7 @@ def send_custom(
         HexBytes,
         typer.Argument(
             help="HexBytes data to send.",
-            callback=check_hex_str,
-            click_type=HexBytesParser(),
+            parser=check_hex_str,
             show_default=False,
         ),
     ],
@@ -347,7 +340,6 @@ def default_attended_mode(
         typer.Argument(
             help="The address of the Safe, or an owner address if --get-safes-from-owner is specified.",
             callback=check_ethereum_address,
-            click_type=ChecksumAddressParser(),
             show_default=False,
         ),
     ],

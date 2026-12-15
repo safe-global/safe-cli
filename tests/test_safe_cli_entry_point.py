@@ -258,6 +258,42 @@ class TestSafeCliEntryPoint(SafeCliTestCaseMixin, unittest.TestCase):
         )
         self.assertEqual(result.exit_code, 0)
 
+    def test_send_custom_invalid_arguments(self):
+        """Invalid address or hex data is a usage error (exit code 2), not a crash."""
+        random_address = Account.create().address
+        not_checksummed_address = random_address.lower()
+
+        invalid_arguments_list = [
+            [random_address, random_address, "0x12x", "is not a valid hexadecimal"],
+            [
+                not_checksummed_address,
+                random_address,
+                "0x12",
+                "Invalid ethereum address",
+            ],
+            [
+                random_address,
+                not_checksummed_address,
+                "0x12",
+                "Invalid ethereum address",
+            ],
+        ]
+        for safe_address, to_address, data, error_message in invalid_arguments_list:
+            with self.subTest(safe_address=safe_address, to=to_address, data=data):
+                result = runner.invoke(
+                    app,
+                    [
+                        "send-custom",
+                        safe_address,
+                        self.ethereum_node_url,
+                        to_address,
+                        "0",
+                        data,
+                    ],
+                )
+                self.assertEqual(result.exit_code, 2)
+                self.assertIn(error_message, result.output)
+
     def test_tx_builder(self):
         safe_operator = self.setup_operator()
         safe_owner = Account.create()
