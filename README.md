@@ -5,6 +5,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)
 ![Python 3.14](https://img.shields.io/badge/Python-3.14-blue.svg)
+![Python 3.15](https://img.shields.io/badge/Python-3.15-blue.svg)
 [![Container image](https://img.shields.io/badge/ghcr.io-safe--global%2Fsafe--cli-0b5d52?logo=github&logoColor=white)](https://github.com/safe-global/safe-cli/pkgs/container/safe-cli)
 
 # Safe CLI
@@ -38,7 +39,7 @@ The Docker image does not include Ledger and Trezor support. To use a hardware w
 
 ## Using uv
 
-**Prerequisite:** [Python](https://www.python.org/downloads/) >= 3.11 (Python 3.13 is recommended) and [uv](https://docs.astral.sh/uv).
+**Prerequisite:** [Python](https://www.python.org/downloads/) >= 3.11 (Python 3.14 is recommended) and [uv](https://docs.astral.sh/uv).
 
 Install Safe CLI:
 
