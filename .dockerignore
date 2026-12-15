@@ -1,0 +1,8 @@
+**/__pycache__
+*.egg-info
+.coverage*
+.git
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.venv
