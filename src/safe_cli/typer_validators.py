@@ -1,7 +1,6 @@
 import os
 from binascii import Error
 
-import click
 import typer
 from eth_account import Account
 from eth_typing import ChecksumAddress
@@ -14,14 +13,6 @@ def check_ethereum_address(address: str) -> ChecksumAddress:
     if not Web3.is_checksum_address(address):
         raise typer.BadParameter("Invalid ethereum address")
     return ChecksumAddress(address)
-
-
-class ChecksumAddressParser(click.ParamType):
-    name = "ChecksumAddress"
-
-    def convert(self, value, param, ctx):
-        """ChecksumAddress parser from str."""
-        return ChecksumAddress(value)
 
 
 def check_private_keys(private_keys: list[str]) -> list[str]:
@@ -46,11 +37,3 @@ def check_hex_str(hex_str: str) -> HexBytes:
         raise typer.BadParameter(
             f"{hex_str} is not a valid hexadecimal string"
         ) from None
-
-
-class HexBytesParser(click.ParamType):
-    name = "HexBytes"
-
-    def convert(self, value, param, ctx):
-        """HexBytes string parser from str."""
-        return HexBytes(value)
